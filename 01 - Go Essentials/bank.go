@@ -1,9 +1,23 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+	"os"
+	"strconv"
+)
+
+const accountBalanceFile string = "balance.txt"
 
 func Banking() {
-	var accountBalance float64 = 1000
+	var accountBalance, err = getBalanceFromFile()
+
+	if err != nil {
+		fmt.Println("ERROR")
+		fmt.Println(err)
+		fmt.Println("--------------")
+		panic("Can't continue. Sorry")
+	}
 
 	fmt.Println("Welcome to Go Bank!")
 
@@ -32,6 +46,7 @@ func Banking() {
 			}
 
 			accountBalance += depositAmount
+			writeBalanceToFile(accountBalance)
 			fmt.Printf("Balance updated! New amount: %.2f\n", accountBalance)
 		} else if choice == 3 {
 			fmt.Print("Enter your withdrawal amount: ")
@@ -51,6 +66,7 @@ func Banking() {
 			}
 
 			accountBalance -= withdrawalAmount
+			writeBalanceToFile(accountBalance)
 			fmt.Printf("Balance updated! New amount: %.2f\n", accountBalance)
 		} else {
 			fmt.Println("Goodbye!")
@@ -59,4 +75,28 @@ func Banking() {
 	}
 
 	fmt.Println("Thanks for choosing our bank!")
+}
+
+func writeBalanceToFile(balance float64) {
+	var balanceText string = fmt.Sprint(balance)
+	var balanceByte []byte = []byte(balanceText)
+	os.WriteFile(accountBalanceFile, balanceByte, 0644)
+}
+
+func getBalanceFromFile() (float64, error) {
+	data, err := os.ReadFile(accountBalanceFile)
+
+	if err != nil {
+		fmt.Println(err.Error())
+		return 0, errors.New("Failed to find balance file.")
+	}
+
+	var balanceText string = string(data)
+	balance, err := strconv.ParseFloat(balanceText, 64)
+
+	if err != nil {
+		return 0, errors.New("Failed to parse stored balance value.")
+	}
+
+	return balance, nil
 }
