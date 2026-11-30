@@ -1,3 +1,3 @@
-module example.com/bank-account
+module example.com/bank
 
 go 1.27.4
