@@ -10,7 +10,7 @@ import (
 const accountBalanceFile string = "balance.txt"
 
 func Banking() {
-	var accountBalance, err = getBalanceFromFile()
+	var accountBalance, err = getFloatFromFile(accountBalanceFile)
 
 	if err != nil {
 		fmt.Println("ERROR")
@@ -42,7 +42,7 @@ func Banking() {
 			}
 
 			accountBalance += depositAmount
-			writeBalanceToFile(accountBalance)
+			writeFloatToFile(accountBalanceFile, accountBalance)
 			fmt.Printf("Balance updated! New amount: %.2f\n", accountBalance)
 		} else if choice == 3 {
 			fmt.Print("Enter your withdrawal amount: ")
@@ -62,7 +62,7 @@ func Banking() {
 			}
 
 			accountBalance -= withdrawalAmount
-			writeBalanceToFile(accountBalance)
+			writeFloatToFile(accountBalanceFile, accountBalance)
 			fmt.Printf("Balance updated! New amount: %.2f\n", accountBalance)
 		} else {
 			fmt.Println("Goodbye!")
@@ -73,26 +73,26 @@ func Banking() {
 	fmt.Println("Thanks for choosing our bank!")
 }
 
-func writeBalanceToFile(balance float64) {
-	var balanceText string = fmt.Sprint(balance)
-	var balanceByte []byte = []byte(balanceText)
-	os.WriteFile(accountBalanceFile, balanceByte, 0644)
+func writeFloatToFile(fileName string, value float64) {
+	var valueText string = fmt.Sprint(value)
+	var valueByte []byte = []byte(valueText)
+	os.WriteFile(fileName, valueByte, 0644)
 }
 
-func getBalanceFromFile() (float64, error) {
-	data, err := os.ReadFile(accountBalanceFile)
+func getFloatFromFile(fileName string) (float64, error) {
+	data, err := os.ReadFile(fileName)
 
 	if err != nil {
 		fmt.Println(err.Error())
-		return 0, errors.New("Failed to find balance file.")
+		return 0, errors.New("Failed to find file.")
 	}
 
-	var balanceText string = string(data)
-	balance, err := strconv.ParseFloat(balanceText, 64)
+	var valueText string = string(data)
+	value, err := strconv.ParseFloat(valueText, 64)
 
 	if err != nil {
-		return 0, errors.New("Failed to parse stored balance value.")
+		return 0, errors.New("Failed to parse stored value.")
 	}
 
-	return balance, nil
+	return value, nil
 }
