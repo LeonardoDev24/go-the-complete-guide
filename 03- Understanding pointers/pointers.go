@@ -10,10 +10,10 @@ func main() {
 	fmt.Println("Age: ", age)
 	fmt.Println("Age pointer: ", agePointer)
 
-	var adultYears int = getAdultYears(agePointer)
-	fmt.Print(adultYears)
+	editAgeToAdultYears(agePointer)
+	fmt.Println("Age: ", age)
 }
 
-func getAdultYears(age *int) int {
-	return *age - 18
+func editAgeToAdultYears(age *int) {
+	*age = *age - 18 // mutating values
 }
