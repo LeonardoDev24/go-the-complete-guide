@@ -4,8 +4,12 @@ import "fmt"
 
 func main() {
 	var age int = 32
-	fmt.Print("Age: ", age)
-	fmt.Print(getAdultYears(age))
+
+	var agePointer *int = &age // creating a pointer
+
+	fmt.Println("Age: ", age)
+	fmt.Println("Age pointer: ", agePointer)
+	// fmt.Print(getAdultYears(age))
 }
 
 func getAdultYears(age int) int {
