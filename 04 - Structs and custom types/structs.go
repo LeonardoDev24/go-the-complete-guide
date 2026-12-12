@@ -17,9 +17,8 @@ func main() {
 		34,
 		time.Now(),
 	}
-	fmt.Println(appUser.firstName)
 
-	fmt.Println(userFirstName, userLastName, userBirthdate)
+	outpurUserDetails(appUser)
 }
 
 func getUserData(inputText string) string {
@@ -27,4 +26,11 @@ func getUserData(inputText string) string {
 	var value string
 	fmt.Scan(&value)
 	return value
+}
+
+func outpurUserDetails(u User) {
+	fmt.Println(u.lastName)
+	fmt.Println(u.lastName)
+	fmt.Println(u.birthdate)
+	fmt.Println(u.createdAt)
 }
