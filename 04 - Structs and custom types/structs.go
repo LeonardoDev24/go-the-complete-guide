@@ -18,7 +18,7 @@ func main() {
 		time.Now(),
 	}
 
-	outpurUserDetails(&appUser)
+	appUser.outputUserDetails()
 }
 
 func getUserData(inputText string) string {
@@ -26,11 +26,4 @@ func getUserData(inputText string) string {
 	var value string
 	fmt.Scan(&value)
 	return value
-}
-
-func outpurUserDetails(u *User) {
-	fmt.Println((*u).lastName) // dereferencing pointer
-	fmt.Println(u.lastName)    // shortcut allowed by Go
-	fmt.Println(u.birthdate)
-	fmt.Println(u.createdAt)
 }

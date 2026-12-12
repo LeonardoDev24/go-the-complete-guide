@@ -1,6 +1,9 @@
 package main
 
-import "time"
+import (
+	"fmt"
+	"time"
+)
 
 type User struct {
 	firstName string
@@ -8,4 +11,11 @@ type User struct {
 	birthdate string
 	age       int
 	createdAt time.Time
+}
+
+func (u User) outputUserDetails() {
+	fmt.Println(u.lastName) // u is like "this"
+	fmt.Println(u.lastName)
+	fmt.Println(u.birthdate)
+	fmt.Println(u.createdAt)
 }
