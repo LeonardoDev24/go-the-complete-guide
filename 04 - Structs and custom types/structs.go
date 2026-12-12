@@ -11,11 +11,11 @@ func main() {
 	userBirthdate := getUserData("Enter your birthday: ")
 
 	var appUser User = User{
-		firstName: userFirstName,
-		lastName:  userLastName,
-		birthdate: userBirthdate,
-		age:       34,
-		createdAt: time.Now(),
+		userFirstName,
+		userLastName,
+		userBirthdate,
+		34,
+		time.Now(),
 	}
 	fmt.Println(appUser.firstName)
 
