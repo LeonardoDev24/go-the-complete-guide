@@ -1,13 +1,25 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 func main() {
-	firstName := getUserData("Enter your first name: ")
-	lastName := getUserData("Enter your last name: ")
-	birthday := getUserData("Enter your birthday: ")
+	userFirstName := getUserData("Enter your first name: ")
+	userLastName := getUserData("Enter your last name: ")
+	userBirthdate := getUserData("Enter your birthday: ")
 
-	fmt.Println(firstName, lastName, birthday)
+	var appUser User = User{
+		firstName: userFirstName,
+		lastName:  userLastName,
+		birthdate: userBirthdate,
+		age:       34,
+		createdAt: time.Now(),
+	}
+	fmt.Println(appUser.firstName)
+
+	fmt.Println(userFirstName, userLastName, userBirthdate)
 }
 
 func getUserData(inputText string) string {
