@@ -25,3 +25,16 @@ func (u *User) ClearUserName() {
 	(*u).firstName = ""
 	(*u).lastName = ""
 }
+
+// Constructor
+func NewUser(firstName, lastName, birthdate string) User {
+	user := User{
+		firstName,
+		lastName,
+		birthdate,
+		34,
+		time.Now(),
+	}
+
+	return user
+}

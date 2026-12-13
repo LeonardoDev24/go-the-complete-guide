@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"time"
 )
 
 func main() {
@@ -10,13 +9,7 @@ func main() {
 	userLastName := getUserData("Enter your last name: ")
 	userBirthdate := getUserData("Enter your birthday: ")
 
-	var appUser User = User{
-		userFirstName,
-		userLastName,
-		userBirthdate,
-		34,
-		time.Now(),
-	}
+	var appUser User = NewUser(userFirstName, userLastName, userBirthdate)
 
 	appUser.outputUserDetails()
 	appUser.ClearUserName()
