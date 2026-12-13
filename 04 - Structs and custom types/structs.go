@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+
+	"example.com/structs-custom-types/user"
 )
 
 func main() {
@@ -9,11 +11,11 @@ func main() {
 	userLastName := getUserData("Enter your last name: ")
 	userBirthdate := getUserData("Enter your birthday: ")
 
-	var appUser User = NewUser(userFirstName, userLastName, userBirthdate)
+	var appUser user.User = user.NewUser(userFirstName, userLastName, userBirthdate)
 
-	appUser.outputUserDetails()
+	appUser.OutputUserDetails()
 	appUser.ClearUserName()
-	appUser.outputUserDetails()
+	appUser.OutputUserDetails()
 }
 
 func getUserData(inputText string) string {

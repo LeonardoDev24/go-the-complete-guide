@@ -1,4 +1,4 @@
-package main
+package user
 
 import (
 	"fmt"
@@ -6,24 +6,24 @@ import (
 )
 
 type User struct {
-	firstName string
-	lastName  string
-	birthdate string
+	FirstName string
+	LastName  string
+	Birthdate string
 	age       int
-	createdAt time.Time
+	CreatedAt time.Time
 }
 
-func (u User) outputUserDetails() {
-	fmt.Println(u.firstName) // u is like "this"
-	fmt.Println(u.lastName)
-	fmt.Println(u.birthdate)
-	fmt.Println(u.createdAt)
+func (u User) OutputUserDetails() {
+	fmt.Println(u.FirstName) // u is like "this"
+	fmt.Println(u.LastName)
+	fmt.Println(u.Birthdate)
+	fmt.Println(u.CreatedAt)
 }
 
 // Mutation methods
 func (u *User) ClearUserName() {
-	(*u).firstName = ""
-	(*u).lastName = ""
+	(*u).FirstName = ""
+	(*u).LastName = ""
 }
 
 // Constructor
