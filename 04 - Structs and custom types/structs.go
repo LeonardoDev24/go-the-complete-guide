@@ -11,7 +11,7 @@ func main() {
 	userLastName := getUserData("Enter your last name: ")
 	userBirthdate := getUserData("Enter your birthday: ")
 
-	var appUser user.User = user.NewUser(userFirstName, userLastName, userBirthdate)
+	var appUser user.User = user.New(userFirstName, userLastName, userBirthdate)
 
 	appUser.OutputUserDetails()
 	appUser.ClearUserName()

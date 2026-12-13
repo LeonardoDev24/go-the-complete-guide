@@ -27,7 +27,7 @@ func (u *User) ClearUserName() {
 }
 
 // Constructor
-func NewUser(firstName, lastName, birthdate string) User {
+func New(firstName, lastName, birthdate string) User {
 	user := User{
 		firstName,
 		lastName,
