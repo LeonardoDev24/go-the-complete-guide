@@ -14,8 +14,14 @@ type User struct {
 }
 
 func (u User) outputUserDetails() {
-	fmt.Println(u.lastName) // u is like "this"
+	fmt.Println(u.firstName) // u is like "this"
 	fmt.Println(u.lastName)
 	fmt.Println(u.birthdate)
 	fmt.Println(u.createdAt)
+}
+
+// Mutation methods
+func (u *User) ClearUserName() {
+	(*u).firstName = ""
+	(*u).lastName = ""
 }

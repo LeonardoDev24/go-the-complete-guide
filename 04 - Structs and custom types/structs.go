@@ -19,10 +19,12 @@ func main() {
 	}
 
 	appUser.outputUserDetails()
+	appUser.ClearUserName()
+	appUser.outputUserDetails()
 }
 
 func getUserData(inputText string) string {
-	fmt.Println(inputText)
+	fmt.Print(inputText)
 	var value string
 	fmt.Scan(&value)
 	return value
