@@ -10,6 +10,10 @@ import (
 	"example.com/note/todo"
 )
 
+type saver interface {
+	Save() error
+}
+
 func main() {
 	todoText := getUserInput("Todo text: ")
 	todo, err := todo.New(todoText)
@@ -19,14 +23,11 @@ func main() {
 		return
 	}
 
-	err = todo.Save()
+	err = saveData(todo)
 
 	if err != nil {
-		fmt.Println("Saving the todo failed")
 		return
 	}
-
-	fmt.Println("Saving the todo succeeded!")
 
 	// --------------------------------------
 
@@ -39,14 +40,24 @@ func main() {
 	}
 
 	userNote.Display()
-	err = userNote.Save()
+	err = saveData(userNote)
 
 	if err != nil {
-		fmt.Println("Saving the note failed.")
 		return
 	}
 
+}
+
+func saveData(data saver) error {
+	var err error = data.Save()
+
+	if err != nil {
+		fmt.Println("Saving the note failed.")
+		return err
+	}
+
 	fmt.Println("Saving the note succeeded!")
+	return nil
 }
 
 func getNoteData() (string, string) {
