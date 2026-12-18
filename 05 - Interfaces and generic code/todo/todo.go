@@ -9,7 +9,7 @@ import (
 )
 
 type Todo struct {
-	Text string `json:"title"`
+	Text string `json:"text"`
 }
 
 func (todo Todo) Display() {
